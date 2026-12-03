@@ -22,13 +22,12 @@ export default function Home() {
       <Contact />
 
       {/* Modern Compact Footer */}
-      <footer className="py-10 border-t border-white/5 text-center text-zinc-500 text-xs bg-black/40 backdrop-blur-md relative z-10">
+      <footer className="py-10 border-t border-zinc-900/10 dark:border-white/5 text-center text-zinc-500 text-xs bg-white/70 dark:bg-black/40 backdrop-blur-md relative z-10 transition-colors duration-300">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-semibold text-zinc-400">Thankyou for visiting my portfolio</p>
+          <p className="font-semibold text-zinc-700 dark:text-zinc-400">Thankyou for visiting my portfolio</p>
           <p className="font-normal text-zinc-500">
             © {new Date().getFullYear()} Dev Aryan Khare. All rights reserved.
           </p>
-          
         </div>
       </footer>
     </main>

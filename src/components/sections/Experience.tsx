@@ -101,11 +101,11 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative py-24 bg-[#0A0A0A] overflow-hidden px-4"
+      className="relative py-24 bg-[#F8FAFC] dark:bg-[#0A0A0A] overflow-hidden px-4 transition-colors duration-300"
     >
       {/* Background glow effects */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-accent-blue/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent-purple/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-10 left-10 w-96 h-96 bg-accent-blue/10 dark:bg-accent-blue/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent-purple/10 dark:bg-accent-purple/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Section Header */}
@@ -113,7 +113,7 @@ export default function Experience() {
           <h2 className="text-xs font-bold tracking-widest uppercase text-accent-blue mb-2">
             My Journey
           </h2>
-          <h3 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h3 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
             Work & Contribution Experience
           </h3>
           <div className="w-12 h-1 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-4 rounded-full" />
@@ -122,8 +122,8 @@ export default function Experience() {
         {/* Timeline Container */}
         <div ref={containerRef} className="relative min-h-[500px]">
           {/* Central Line Base Track */}
-          <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-[2px] bg-white/10 -translate-x-[1px]" />
-          
+          <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-[2px] bg-zinc-900/10 dark:bg-white/10 -translate-x-[1px]" />
+
           {/* Animated Line Progress Track (GSAP Controlled) */}
           <div
             ref={lineRef}
@@ -141,7 +141,7 @@ export default function Experience() {
                   className="relative flex flex-col md:flex-row items-stretch"
                 >
                   {/* Visual Node Dot */}
-                  <div className="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-[#0A0A0A] border-2 border-white/20 -translate-x-1/2 z-20 flex items-center justify-center text-zinc-400 shadow-md transition-all duration-300 hover:border-accent-blue hover:text-white">
+                  <div className="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-[#F8FAFC] dark:bg-[#0A0A0A] border-2 border-zinc-900/20 dark:border-white/20 -translate-x-1/2 z-20 flex items-center justify-center text-zinc-600 dark:text-zinc-400 shadow-md transition-all duration-300 hover:border-accent-blue hover:text-accent-blue dark:hover:text-white">
                     {exp.icon}
                   </div>
 
@@ -156,7 +156,7 @@ export default function Experience() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-10%' }}
                       transition={{ duration: 0.6, delay: 0.1 }}
-                      className={`glass-card p-6 sm:p-8 rounded-3xl w-full max-w-lg border-white/5 ${
+                      className={`glass-card p-6 sm:p-8 rounded-3xl w-full max-w-lg border-zinc-900/5 dark:border-white/5 ${
                         isEven ? 'hover:border-accent-blue/25' : 'hover:border-accent-purple/25'
                       }`}
                     >
@@ -167,10 +167,10 @@ export default function Experience() {
                       </span>
 
                       {/* Header */}
-                      <h4 className="text-xl sm:text-2xl font-bold text-white mb-1">
+                      <h4 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-1">
                         {exp.role}
                       </h4>
-                      <h5 className="text-sm sm:text-base font-semibold text-zinc-400 mb-6">
+                      <h5 className="text-sm sm:text-base font-semibold text-zinc-600 dark:text-zinc-400 mb-6">
                         {exp.organization}
                       </h5>
 
@@ -179,7 +179,7 @@ export default function Experience() {
                         {exp.highlights.map((highlight, hIdx) => (
                           <li key={hIdx} className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-accent-purple shrink-0 mt-0.5" />
-                            <span className="text-sm text-zinc-400 leading-relaxed font-normal">
+                            <span className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
                               {highlight}
                             </span>
                           </li>

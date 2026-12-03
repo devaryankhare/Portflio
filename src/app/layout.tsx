@@ -4,6 +4,7 @@ import './globals.css';
 import LenisProvider from '@/components/LenisProvider';
 import Spotlight from '@/components/Spotlight';
 import Navbar from '@/components/Navbar';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -41,8 +42,25 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0A0A0A',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
+  ],
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    var theme = (stored === 'light' || stored === 'dark') ? stored : 'light';
+    var root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -52,16 +70,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased light`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-[#0A0A0A] text-[#F5F5F7] flex flex-col font-sans select-text">
-        <LenisProvider>
-          <Spotlight />
-          <Navbar />
-          <div className="flex-1 flex flex-col">
-            {children}
-          </div>
-        </LenisProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full bg-[#F8FAFC] dark:bg-[#0A0A0A] text-zinc-900 dark:text-[#F5F5F7] flex flex-col font-sans select-text transition-colors duration-300">
+        <ThemeProvider>
+          <LenisProvider>
+            <Spotlight />
+            <Navbar />
+            <div className="flex-1 flex flex-col">
+              {children}
+            </div>
+          </LenisProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

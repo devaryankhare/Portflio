@@ -20,8 +20,8 @@ const achievements: Achievement[] = [
     title: 'Winner – Smart India Hackathon (SIH) 2025',
     subtitle: 'National Winner • Healthcare Division',
     description: 'Awarded National Winner among 490+ teams across India for our project Swaasth Setu, engineering a 4-layer health and workforce monitoring ecosystem with real-time multilingual translation and disease surveillance heatmaps.',
-    icon: <Trophy className="h-6 w-6 text-yellow-400" />,
-    color: 'hover:border-yellow-500/30 hover:shadow-yellow-500/5',
+    icon: <Trophy className="h-6 w-6 text-amber-500 dark:text-yellow-400" />,
+    color: 'hover:border-amber-500/35 dark:hover:border-yellow-500/30 hover:shadow-amber-500/10 dark:hover:shadow-yellow-500/5',
     featured: true,
   },
   {
@@ -29,7 +29,7 @@ const achievements: Achievement[] = [
     title: 'Top 160 in India – India-Singapore Hackathon',
     subtitle: 'International Bilateral Hackathon',
     description: 'Ranked among the Top 160 innovators nationwide in the prestigious international hackathon jointly organized by the governments of India and Singapore.',
-    icon: <Globe className="h-6 w-6 text-cyan-400" />,
+    icon: <Globe className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />,
     color: 'hover:border-cyan-500/30 hover:shadow-cyan-500/5',
   },
   {
@@ -81,10 +81,10 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative py-24 bg-[#0A0A0A] overflow-hidden px-4"
+      className="relative py-24 bg-[#F8FAFC] dark:bg-[#0A0A0A] overflow-hidden px-4 transition-colors duration-300"
     >
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent-blue/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
-      <div className="absolute top-10 right-10 w-96 h-96 bg-accent-purple/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent-blue/10 dark:bg-accent-blue/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-10 right-10 w-96 h-96 bg-accent-purple/10 dark:bg-accent-purple/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Section Header */}
@@ -92,7 +92,7 @@ export default function Achievements() {
           <h2 className="text-xs font-bold tracking-widest uppercase text-accent-purple mb-2">
             Achievements
           </h2>
-          <h3 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h3 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
             Key Accomplishments
           </h3>
           <div className="w-12 h-1 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-4 rounded-full" />
@@ -110,12 +110,14 @@ export default function Achievements() {
             <motion.div
               key={ach.id}
               variants={cardVariants}
-              className={`glass-card p-6 sm:p-8 rounded-3xl border-white/5 flex gap-5 items-start transition-all duration-300 ${ach.color} ${
-                ach.featured ? 'md:col-span-2 border-yellow-500/20 bg-gradient-to-r from-yellow-500/[0.03] via-transparent to-accent-blue/[0.03]' : ''
+              className={`glass-card p-6 sm:p-8 rounded-3xl border-zinc-900/5 dark:border-white/5 flex gap-5 items-start transition-all duration-300 ${ach.color} ${
+                ach.featured
+                  ? 'md:col-span-2 border-amber-500/30 dark:border-yellow-500/20 bg-gradient-to-r from-amber-500/[0.06] dark:from-yellow-500/[0.03] via-transparent to-accent-blue/[0.06] dark:to-accent-blue/[0.03]'
+                  : ''
               }`}
             >
               {/* Icon Panel */}
-              <div className="p-3.5 rounded-2xl bg-white/5 shrink-0 border border-white/5">
+              <div className="p-3.5 rounded-2xl bg-zinc-900/[0.04] dark:bg-white/5 shrink-0 border border-zinc-900/5 dark:border-white/5">
                 {ach.icon}
               </div>
 
@@ -124,10 +126,10 @@ export default function Achievements() {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1 block">
                   {ach.subtitle}
                 </span>
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-2 tracking-tight">
+                <h4 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-2 tracking-tight">
                   {ach.title}
                 </h4>
-                <p className="text-zinc-400 text-sm leading-relaxed font-normal">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
                   {ach.description}
                 </p>
               </div>
@@ -137,7 +139,7 @@ export default function Achievements() {
 
         {/* Global Trophy Callout footer */}
         <div className="mt-16 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/5 text-zinc-300 text-xs font-medium">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-white/5 border border-zinc-900/10 dark:border-white/5 text-zinc-700 dark:text-zinc-300 text-xs font-medium shadow-sm dark:shadow-none">
             <Award className="h-4 w-4 text-accent-blue animate-pulse" />
             Consistently striving for excellence across national competitions, hackathons, and algorithms.
           </div>
